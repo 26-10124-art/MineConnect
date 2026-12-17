@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MineConnect</title>
+<meta name="description" content="A free creator network for Minecraft builders, developers, modelers and artists. Find people by the work they have actually made.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#141a24; --surface:#1e2634; --surface2:#263044; --line:#2f3b50;
+  --text:#e7ecf3; --muted:#a0adc0; --diamond:#5ad1c4; --gold:#e9b44c;
+  --head:"Chakra Petch","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--body)}
+a{color:var(--diamond)}
+:focus-visible{outline:2px solid var(--diamond);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px/1 var(--head);letter-spacing:.2px}
+.mark{display:grid;grid-template-columns:repeat(2,9px);gap:2px}
+.mark i{width:9px;height:9px;background:var(--diamond)}
+.mark i:nth-child(2){background:var(--gold)}
+.mark i:nth-child(3){background:var(--surface2)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);padding:6px 12px;font:500 14px var(--body);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--surface2);color:var(--text)}
+.hero{padding:56px 0 28px}
+h1{font:700 clamp(34px,6vw,64px)/1.08 var(--head);margin:0 0 16px;max-width:15em}
+.lead{color:var(--muted);max-width:40em;margin:0 0 28px;font-size:18px}
+.search{display:flex;gap:10px;max-width:640px}
+.search input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;color:var(--text);padding:14px 16px;font:400 16px var(--body)}
+.search input::placeholder{color:#74829a}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0}
+.chip{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:500 14px var(--body);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--diamond);border-color:var(--diamond);color:#0d1f1d}
+.open{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;cursor:pointer}
+.open input{accent-color:var(--diamond);width:16px;height:16px}
+.count{color:var(--muted);font-size:14px;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding-bottom:56px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.art{position:relative;aspect-ratio:16/10;background:repeating-conic-gradient(var(--c1) 0 25%,var(--c2) 0 50%) 0 0/var(--sz,26px) var(--sz,26px)}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,14,20,.88),transparent 58%)}
+.art span{position:absolute;left:12px;bottom:10px;z-index:1;font:600 14px var(--head)}
+.body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.who{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.who b{font:700 18px var(--head)}
+.who small{color:var(--muted)}
+.role{color:var(--muted);font-size:14px;margin:-6px 0 0}
+.sk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.sk li{display:flex;gap:8px;align-items:baseline}
+.sk i{flex:none;width:8px;height:8px;margin-top:5px;background:var(--gold)}
+.sk li.no i{background:none;border:1px solid var(--muted)}
+.sk em{color:var(--muted);font-style:normal}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);padding-top:6px;border-top:1px solid var(--line)}
+.st{font-weight:700}
+.st.open_{color:var(--diamond)} .st.limited{color:var(--gold)} .st.unavailable{color:var(--muted)}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:10px;padding:36px;text-align:center}
+.empty h2{font:700 20px var(--head);margin:0 0 6px}
+.empty p{color:var(--muted);margin:0 0 16px}
+.empty button{background:var(--surface2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:8px 16px;font:500 14px var(--body);cursor:pointer}
+.info{border-top:1px solid var(--line);padding:52px 0;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.info h2{font:700 26px/1.2 var(--head);margin:0 0 12px}
+.info p{color:var(--muted);margin:0 0 18px;max-width:34em}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:15px}
+dt{color:var(--muted)} dd{margin:0}
+dd small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:13px}
+footer p{margin:0 0 6px;max-width:60em}
+@media(max-width:760px){.info{grid-template-columns:1fr;gap:32px}.open{margin-left:0;width:100%}.search{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MineConnect</div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="en" aria-pressed="true">EN</button>
+    <button type="button" data-l="ko" aria-pressed="false">한국어</button>
+  </div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <h1 data-t="h1"></h1>
+  <p class="lead" data-t="lead"></p>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="q" type="search" autocomplete="off" aria-label="Search creators" data-p="ph">
+  </form>
+  <div class="tools" id="chips"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section><div class="wrap info">
+  <div>
+    <h2 data-t="evT"></h2>
+    <p data-t="evB"></p>
+    <dl>
+      <dt data-t="dSkill"></dt><dd id="e1"></dd>
+      <dt data-t="dTool"></dt><dd>WorldEdit</dd>
+      <dt data-t="dEv"></dt><dd id="e2"></dd>
+      <dt data-t="dLv"></dt><dd id="e3"></dd>
+    </dl>
+  </div>
+  <div>
+    <h2 data-t="rkT"></h2>
+    <p data-t="rkB"></p>
+    <p data-t="free"></p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p data-t="sample"></p>
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</div></footer>
+
+<script>
+const UI={
+ en:{h1:"Show your work. Discover your people.",
+  lead:"Find Minecraft creators by what they have actually built. Search in English or Korean and get the same people.",
+  ph:"Try “builder”, “plugin” or 건축가",
+  all:"All skills", open:"Open to collaborate only",
+  n:n=>n+(n===1?" creator":" creators"),
+  emT:"No creators match", emB:"Try another word, or clear the filters.", clr:"Clear filters",
+  evT:"Every skill points to real work",
+  evB:"Creators link each skill to a portfolio piece. Levels are self-declared and never presented as platform-verified.",
+  dSkill:"Skill", dTool:"Tool", dEv:"Evidence", dLv:"Level",
+  self:"self-declared", noev:"No evidence yet",
+  rkT:"Rankings can’t be bought",
+  rkB:"Search order depends on relevance and profile quality. Ads, when they arrive, sit apart from the results.",
+  free:"Profiles, portfolios, search and connections are free.",
+  sample:"The creators and works on this page are fictional samples. This is a front-end prototype: sign-up, uploads and connection requests are not built yet.",
+  lv:["","Beginner","Intermediate","Advanced","Expert"],
+  st:{open_:"Open",limited:"Limited",unavailable:"Unavailable"}},
+ ko:{h1:"작품을 보여주고, 함께할 사람을 찾으세요.",
+  lead:"마인크래프트 제작자를 실제로 만든 작품으로 찾아보세요. 한국어로 검색해도 영어 프로필이 함께 나옵니다.",
+  ph:"“건축가”, “플러그인”, builder 로 검색해 보세요",
+  all:"전체 분야", open:"협업 가능한 제작자만",
+  n:n=>"제작자 "+n+"명",
+  emT:"조건에 맞는 제작자가 없어요", emB:"다른 단어로 검색하거나 필터를 해제해 보세요.", clr:"필터 해제",
+  evT:"모든 스킬은 실제 작품과 연결됩니다",
+  evB:"제작자는 스킬마다 포트폴리오 작품을 연결합니다. 수준은 자기 평가이며 플랫폼이 인증한 등급으로 표시하지 않습니다.",
+  dSkill:"스킬", dTool:"도구", dEv:"증거 작품", dLv:"수준",
+  self:"자기 평가", noev:"증거 작품 없음",
+  rkT:"순위는 돈으로 살 수 없어요",
+  rkB:"검색 순서는 관련성과 프로필 품질로 정해집니다. 광고가 생기더라도 검색 결과와 분리된 영역에만 표시됩니다.",
+  free:"프로필, 포트폴리오, 검색, 연결은 모두 무료입니다.",
+  sample:"이 페이지의 제작자와 작품은 가상의 샘플입니다. 프런트엔드 프로토타입이라 가입, 업로드, 연결 요청은 아직 동작하지 않습니다.",
+  lv:["","초급","중급","고급","전문가"],
+  st:{open_:"협업 가능",limited:"조건부",unavailable:"불가"}}
+};
+const SK={
+ architecture:{en:"Architecture",ko:"건축",a:["architecture","builder","building","건축","건축가","빌더"]},
+ plugin:{en:"Plugin Development",ko:"플러그인 개발",a:["plugin","developer","java","paper","fabric","플러그인","개발","개발자"]},
+ modeling:{en:"3D Modeling",ko:"3D 모델링",a:["modeling","modeler","3d","blockbench","blender","모델링","모델러"]},
+ animation:{en:"Animation",ko:"애니메이션",a:["animation","animator","애니메이션","애니메이터"]},
+ resourcepack:{en:"Resource Packs",ko:"리소스팩",a:["resource","texture","pack","리소스팩","텍스처"]},
+ terraforming:{en:"Terraforming",ko:"지형 제작",a:["terraforming","terrain","지형"]},
+ redstone:{en:"Redstone",ko:"레드스톤",a:["redstone","레드스톤"]},
+ video:{en:"Video Editing",ko:"영상 편집",a:["video","editor","youtube","영상","편집","유튜브"]}
+};
+const C=[
+ {u:"stonecraft",n:"Stonecraft",role:"architecture",sk:{architecture:3,terraforming:2},ev:{architecture:{en:"Medieval Castle",ko:"중세 성채"}},tools:["WorldEdit"],st:"open_",lang:"EN · KO",art:["#4a5a78","#34425c",30]},
+ {u:"dalbit_dev",n:"달빛개발",role:"plugin",sk:{plugin:4,redstone:2},ev:{plugin:{en:"Quest Engine (Paper)",ko:"퀘스트 엔진 (Paper)"}},tools:["Paper","Fabric","IntelliJ"],st:"open_",lang:"KO · EN",art:["#2e5a54","#244541",22]},
+ {u:"voxelfern",n:"Voxelfern",role:"modeling",sk:{modeling:3,animation:2},ev:{modeling:{en:"Forest Spirit Mob Set",ko:"숲의 정령 몹 세트"}},tools:["Blockbench","Blender"],st:"limited",lang:"EN",art:["#5d4a73","#463758",26]},
+ {u:"morae",n:"모래",role:"animation",sk:{animation:3,video:2},ev:{animation:{en:"Harbor Cinematic",ko:"항구 시네마틱"}},tools:["Blender","Blockbench"],st:"open_",lang:"KO",art:["#7a5a3a","#5e4429",34]},
+ {u:"pixelpine",n:"Pixelpine",role:"resourcepack",sk:{resourcepack:4,modeling:1},ev:{resourcepack:{en:"Autumn Hollow 32x",ko:"가을 골짜기 32x"}},tools:["Photoshop","Blockbench"],st:"unavailable",lang:"EN",art:["#7a4a4a","#5c3636",20]},
+ {u:"tidewalker",n:"Tidewalker",role:"terraforming",sk:{terraforming:4,architecture:2},ev:{terraforming:{en:"Archipelago Survival Map",ko:"군도 서바이벌 맵"}},tools:["WorldPainter","WorldEdit"],st:"limited",lang:"EN · KO",art:["#3a6a7a","#2b5260",28]},
+ {u:"redstonerin",n:"레드스톤린",role:"redstone",sk:{redstone:4,plugin:2},ev:{},tools:["Litematica"],st:"open_",lang:"KO",art:["#7a3a3a","#5a2a2a",24]},
+ {u:"gaon_cuts",n:"Gaon Cuts",role:"video",sk:{video:3},ev:{video:{en:"SMP Season 2 Trailer",ko:"SMP 시즌 2 트레일러"}},tools:["Premiere","After Effects"],st:"limited",lang:"KO · EN",art:["#5a6a3a","#445229",32]}
+];
+let L=(navigator.language||"en").toLowerCase().startsWith("ko")?"ko":"en";
+let skill="",openOnly=false;
+const $=s=>document.querySelector(s);
+
+function matches(c,q){
+  if(!q)return true;
+  const h=[c.u,c.n,...c.tools];
+  Object.keys(c.sk).forEach(id=>{h.push(SK[id].en,SK[id].ko,...SK[id].a)});
+  const role=SK[c.role];h.push(...role.a);
+  q=q.toLowerCase();
+  return h.some(s=>{s=String(s).toLowerCase();return s.includes(q)||(s.length>1&&q.includes(s))});
+}
+function render(){
+  const t=UI[L],q=$("#q").value.trim();
+  const list=C.filter(c=>matches(c,q)&&(!skill||c.sk[skill])&&(!openOnly||c.st==="open_"));
+  $("#count").textContent=t.n(list.length);
+  $("#grid").innerHTML=list.length?list.map(c=>{
+    const e=c.ev[c.role];
+    const skills=Object.keys(c.sk).map(id=>{
+      const ev=c.ev[id];
+      return ev?`<li><i></i><span>${SK[id][L]} <em>· ${ev[L]} · ${t.lv[c.sk[id]]} (${t.self})</em></span></li>`
+               :`<li class="no"><i></i><span>${SK[id][L]} <em>· ${t.noev}</em></span></li>`}).join("");
+    return `<article class="card">
+      <div class="art" role="img" aria-label="${e?e[L]:SK[c.role][L]}" style="--c1:${c.art[0]};--c2:${c.art[1]};--sz:${c.art[2]}px"><span>${e?e[L]:SK[c.role][L]}</span></div>
+      <div class="body">
+        <div class="who"><b>${c.n}</b><small>@${c.u}</small></div>
+        <p class="role">${SK[c.role][L]}</p>
+        <ul class="sk">${skills}</ul>
+        <div class="foot"><span class="st ${c.st}">${t.st[c.st]}</span><span>${c.lang}</span></div>
+      </div></article>`}).join("")
+   :`<div class="empty"><h2>${t.emT}</h2><p>${t.emB}</p><button type="button" id="clr">${t.clr}</button></div>`;
+  const clr=$("#clr");if(clr)clr.onclick=()=>{$("#q").value="";skill="";openOnly=false;$("#open").checked=false;chips();render()};
+}
+function chips(){
+  const t=UI[L];
+  $("#chips").innerHTML=[["",t.all],...Object.keys(SK).map(id=>[id,SK[id][L]])]
+    .map(([id,n])=>`<button type="button" class="chip" data-s="${id}" aria-pressed="${skill===id}">${n}</button>`).join("")
+    +`<label class="open"><input type="checkbox" id="open"${openOnly?" checked":""}>${t.open}</label>`;
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{skill=b.dataset.s;chips();render()});
+  $("#open").onchange=e=>{openOnly=e.target.checked;render()};
+}
+function text(){
+  const t=UI[L];document.documentElement.lang=L;
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t[el.dataset.t]);
+  document.querySelectorAll("[data-p]").forEach(el=>el.placeholder=t[el.dataset.p]);
+  $("#e1").textContent=SK.architecture[L];
+  $("#e2").textContent=C[0].ev.architecture[L];
+  $("#e3").innerHTML=t.lv[3]+" <small>("+t.self+")</small>";
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;text();chips();render()});
+$("#q").addEventListener("input",render);
+text();chips();render();
+</script>
+</body>
+</html>
